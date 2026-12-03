@@ -1,132 +1,95 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { heroOverview, profileInfo } from '../data/profileData';
+import { DocumentIcon } from './Icons';
 
 export default function Hero() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('pvsatvika@gmail.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
+  const { resume } = profileInfo;
 
   return (
-    <section className="editorial-hero" id="hero">
+    <section className="editorial-hero" id="hero" aria-labelledby="hero-heading">
       <div className="hero-grid-container">
-        {/* Left Side Main Presentation */}
         <div className="hero-main-column">
-          <div className="hero-meta-tag hero-ticker-bar">
-            <span className="meta-accent-dot pulsing"></span>
-            <span>AVAILABLE FOR INTERNSHIPS &amp; AI COLLABORATIONS</span>
-          </div>
+          <a href="#mentorship" className="hero-mentorship-note">
+            <span className="meta-accent-dot" aria-hidden="true" />
+            <span>{heroOverview.eyebrow}</span>
+            <span aria-hidden="true">→</span>
+          </a>
 
-          <h1 className="hero-display-name">
-            <span className="name-line">PILLAR ISETTY</span>
-            <span className="name-line serif-emphasis">VENKATA SATVIKA</span>
+          <h1 id="hero-heading" className="hero-display-name">
+            {profileInfo.fullName}
           </h1>
 
-          <div className="hero-sub-row">
-            <span className="hero-role-title">AI / Full-Stack Developer • B.Tech CSE (AI &amp; ML)</span>
-          </div>
+          <p className="hero-role-subtitle">{profileInfo.title}</p>
 
-          <p className="hero-statement">
-            Architecting practical AI solutions, intelligent document processing pipelines, voice-enabled interactive interfaces, and full-stack software applications grounded in solid computer science fundamentals.
-          </p>
+          <p className="hero-tagline">{profileInfo.tagline}</p>
+
+          <p className="hero-statement">{profileInfo.intro}</p>
 
           <div className="hero-cta-group">
             <a href="#projects" className="cta-btn cta-btn-primary">
               Explore Projects
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <polyline points="19 12 12 19 5 12"></polyline>
-              </svg>
+              <span aria-hidden="true">↓</span>
             </a>
-            <button onClick={handleCopyEmail} className="cta-btn cta-btn-secondary">
-              {copied ? 'Email Copied!' : 'Copy Email'}
-            </button>
-            <a 
-              href="https://github.com/pvsatvika" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="cta-btn cta-btn-outline"
-            >
-              GitHub ↗
-            </a>
-            <a 
-              href="https://www.linkedin.com/in/pvsatvika" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="cta-btn cta-btn-outline"
-            >
-              LinkedIn ↗
-            </a>
-          </div>
 
-          {/* Quick Stats Bar */}
-          <div className="hero-location-status">
-            <span>• BVRIT Hyderabad</span>
-            <span className="status-sep">|</span>
-            <span>• CGPA 9.85</span>
-            <span className="status-sep">|</span>
-            <span>• Hyderabad, India</span>
+            {resume.available && (
+              <div className="resume-action-pair">
+                <a
+                  href={resume.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cta-btn cta-btn-secondary"
+                >
+                  <DocumentIcon />
+                  <span>{resume.viewLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={resume.href}
+                  download={resume.fileName}
+                  className="cta-btn cta-btn-outline"
+                  aria-label="Download Resume PDF"
+                >
+                  <DocumentIcon />
+                  <span>{resume.downloadLabel}</span>
+                </a>
+              </div>
+            )}
+
+            <a
+              href={profileInfo.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-btn cta-btn-outline"
+            >
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href={profileInfo.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-btn cta-btn-outline"
+            >
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
 
-        {/* Right Side: Interactive Developer Workspace Card */}
-        <div className="hero-workstation-card">
-          <div className="workstation-header">
-            <div className="window-controls">
-              <span className="window-dot dot-close"></span>
-              <span className="window-dot dot-minimize"></span>
-              <span className="window-dot dot-expand"></span>
-            </div>
-            <span className="workstation-title">&gt; satvika@workspace:~</span>
+        <aside className="hero-overview-card" aria-label="Professional profile overview">
+          <div className="overview-card-header">
+            <span className="overview-card-kicker">{heroOverview.panelTitle}</span>
+            <span className="overview-card-location">{profileInfo.location}</span>
           </div>
 
-          <div className="workstation-body">
-            {/* Block 1: PRIMARY EXPERTISE */}
-            <div className="workstation-block">
-              <span className="block-label">PRIMARY EXPERTISE</span>
-              <div className="focus-badges-row">
-                <span className="desk-badge">AI/ML Applications</span>
-                <span className="desk-badge">Generative Pipelines</span>
-                <span className="desk-badge">Full-Stack Architecture</span>
+          <dl className="overview-list">
+            {heroOverview.items.map((item) => (
+              <div key={item.label} className="overview-row">
+                <dt className="overview-term">{item.label}</dt>
+                <dd className="overview-detail">{item.value}</dd>
               </div>
-            </div>
-
-            {/* Block 2: CURRENT TOOLING */}
-            <div className="workstation-block">
-              <span className="block-label">CURRENT TOOLING</span>
-              <div className="stack-mono-tags">
-                Python • C • React • Streamlit • Flask • SQLite
-              </div>
-            </div>
-
-            {/* Block 3: KEY MILESTONES */}
-            <div className="workstation-block">
-              <span className="block-label">KEY MILESTONES</span>
-              <div className="highlights-rows">
-                <div className="highlight-item">
-                  <span className="hl-key">ET AI Hackathon 2.0</span>
-                  <span className="hl-badge live">2nd Round Qualifier</span>
-                </div>
-                <div className="highlight-item">
-                  <span className="hl-key">Women Who Aspire</span>
-                  <span className="hl-badge hack">Round 1 Attempted</span>
-                </div>
-                <div className="highlight-item">
-                  <span className="hl-key">Turing Cup 2026</span>
-                  <span className="hl-badge doc">Participant</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Status Indicator */}
-            <div className="workstation-status-line">
-              <span className="status-prompt">$ status --ready_for_collaboration</span>
-              <span className="status-pulse-cursor"></span>
-            </div>
-          </div>
-        </div>
+            ))}
+          </dl>
+        </aside>
       </div>
     </section>
   );

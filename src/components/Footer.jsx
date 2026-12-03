@@ -1,4 +1,5 @@
 import React from 'react';
+import { profileInfo } from '../data/profileData';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -9,15 +10,38 @@ export default function Footer() {
     <footer className="editorial-footer">
       <div className="footer-inner">
         <div className="footer-brand-col">
-          <span className="footer-logo">PV SATVIKA</span>
-          <span className="footer-tagline">Pillar Isetty Venkata Satvika — AI &amp; Full-Stack Developer</span>
+          <span className="footer-logo">{profileInfo.brandName}</span>
+          <span className="footer-tagline">Designed and developed with React &amp; Vite.</span>
         </div>
 
         <div className="footer-right-col">
-          <span className="footer-copy">
-            &copy; 2026 Pillar Isetty Venkata Satvika. Designed &amp; Developed with React &amp; Vite.
-          </span>
-          <button onClick={scrollToTop} className="footer-back-link font-mono-btn">
+          <div className="footer-links-inline">
+            <a
+              href={profileInfo.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-text-link"
+            >
+              GitHub
+            </a>
+            <a
+              href={profileInfo.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-text-link"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={profileInfo.links.devfest}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-text-link"
+            >
+              DevFest
+            </a>
+          </div>
+          <button type="button" onClick={scrollToTop} className="footer-back-link">
             Back to Top ↑
           </button>
         </div>
